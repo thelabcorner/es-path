@@ -226,35 +226,35 @@ The public `PathDialect` methods are available on both named APIs and on the def
 
 ### Path contract
 
-- `posix` recognizes `/`; `win32` recognizes both `/` and `\` on input and emits `\` in normalized results.
-- `resolve(cwd, ...paths)` never consults `process.cwd()`, `Folder.current`, or another ambient cwd. POSIX `cwd` must be absolute. Windows `cwd` must be a fully qualified drive path or UNC path with a share.
-- `relative(from, to)` is base-independent. Absolute paths must have compatible root styles; paths on different Windows devices return the normalized destination.
-- Relative operands are accepted only when their **normalized leading `..` segment counts match**, including zero. A mismatch throws `TypeError` with guidance to resolve both paths against the same explicit cwd first.
-- `relative()` rejects Windows drive-relative inputs. `resolve()` rejects a drive-relative input that does not match its explicit cwd instead of consulting an ambient per-drive cwd.
-- `dirname`, `basename`, and `extname` are lexical operations and do not query the filesystem.
+`posix` and `win32` (and the default `ESPATH` object) each expose:
 
-```ts
-posix.relative("../source", "../output/file.ai");
-// "../output/file.ai"
+- `normalize(path)` – collapses separators, removes `.` and `..` segments (preserves trailing separator on root paths)
+- `join(...paths)` – joins with the dialect separator then normalizes
+- `resolve(cwd, ...paths)` – requires absolute `cwd` (POSIX: starts with `/`; Win32: drive letter with `:\` or UNC `\\server\share\`); scans right-to-left, resets on absolute segments
+- `relative(from, to)` – base-independent; requires equal leading `..` depth on relative inputs or throws; returns normalized destination on different Windows devices
+- `isAbsolute(path)`
+- `dirname(path)`
+- `basename(path, suffix?)`
+- `extname(path)`
+- `toFileURL(path)` – absolute POSIX or fully-qualified Windows drive/UNC-with-share only
+- `fromFileURL(uri)` – `file:` URI only (percent-encoded UTF-8 path)
 
-posix.relative("../source", "../../output/file.ai");
-// throws TypeError: leading parent depths differ; use resolve() with one explicit cwd first
+`posix.sep = '/'`, `posix.delimiter = ':'`; `win32.sep = '\\'`, `win32.delimiter = ';'`.
 
-posix.resolve("/work/project", "../output/file.ai");
-// "/work/output/file.ai"
-```
+Accepted forms: POSIX absolute `/…`, relative, `//server/share/…` (treated as root); Win32 `C:\…`, `C:/…`, `\\server\share\…`, mixed `/` and `\` on input. URI paths accept percent-encoded UTF-8, spaces, `#`, `%`, Unicode.
 
-### RFC 8089 file URIs
+Rejected (all throw `TypeError`):
+- Non-string arguments ("… must be a string")
+- `resolve`: relative cwd (POSIX), non-fully-qualified cwd or missing UNC share (Win32), drive mismatch
+- `relative`: unequal leading `..` depth ("… requires equal leading .. depth; resolve both paths against an explicit cwd first"), mismatched root style, drive-relative, non-fully-qualified UNC
+- `toFileURL`: relative/root-relative path, no device, UNC without share, invalid UNC host
+- `fromFileURL`: non-`file:`, non-absolute path, query/fragment (`?` or `#`), userinfo/port (`@` or `:` in authority), malformed percent escape, invalid UTF-8 (overlong, surrogate, >U+10FFFF, U+0000), encoded separators (`%2F`, `%5C`), bad host, invalid share name (`.` or `..`)
 
-`toFileURL()` accepts absolute POSIX paths and fully qualified Windows drive/UNC paths. `fromFileURL()` accepts `file:` URIs with percent-encoded UTF-8 path components.
+No numeric error codes or error table.
 
-Query/fragment components, userinfo/ports, malformed or invalid UTF-8 escapes, percent-encoded path separators, U+0000, and unpaired surrogates are rejected rather than normalized into ambiguous path data.
+Commands: `npm run build`, `npm test`, `npm run typecheck`, `npm run verify`, `npm run verify:engine`. No CLI. `ESBUILD_PATH` env var supported for build.
 
-### Adobe File values
-
-File-URI functions are separate from Adobe's `File`/`Folder` representations. ESPATH does not reinterpret `.fsName`, `.fullName`, `.absoluteURI`, `File.encode()`, or `File.decode()` as scheme-less path APIs.
-
-The live verifier records those Adobe values for comparison without calling exists/open/read/write/copy/move/delete. The current Illustrator result for `C:/ESPATH Probe/Résumé 100%/child.txt` observed Windows `fsName`, `/c/...` `fullName`, percent-encoded `absoluteURI`, and a successful `encode`/`decode` round trip.
+No hard limits in library (UTF-8 code points ≤ U+10FFFF only). `dist/ESPATH.jsx` is the ExtendScript bundle; `$.global.ESPATH` is installed on load.
 
 ---
 
