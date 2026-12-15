@@ -1,6 +1,11 @@
 <div align="center">
 
-# ESPATH: Deterministic path and file-URI transformations for Adobe ExtendScript (ES3)
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/readme-hero/hero-still.svg">
+  <img src="assets/readme-hero/hero.svg" alt="ESPATH. Deterministic paths. File URIs. A branching network collapses a redundant traversal into a canonical route." width="100%">
+</picture>
+
+Deterministic path and file-URI transformations for Adobe ExtendScript (ES3)
 
 ## ExtendScript Path = E.S.PATH
 

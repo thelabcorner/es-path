@@ -1,0 +1,96 @@
+{
+  "repo": "es-path",
+  "title": "ESPATH",
+  "subtitle": "Deterministic paths. File URIs.",
+  "description": "A branching network collapses a redundant traversal into a canonical route.",
+  "versions": {
+    "sieve": "15ce4ab6d9b5021e63f156a1c1683f36158a179f",
+    "phasor": "00c45d604b15c9178000f2b9d264e4b5a2deba2d"
+  },
+  "viewBox": [
+    0,
+    0,
+    1200,
+    400
+  ],
+  "duration": 8000,
+  "fps": 16,
+  "svgSha256": "2190fdb928399ef726792e6d47b58bbef370c60b1deea1ce985d559c9e887ef1",
+  "stillSha256": "eba926e5ec9aadc47a710e919929cfdd401f74c6b56d35a016b3eb8736d031f1",
+  "sieveReport": {
+    "strategy": "dyadic",
+    "objective": "playback",
+    "width": 216,
+    "height": 156,
+    "columns": 216,
+    "rows": 156,
+    "cells": 33696,
+    "intervals": 128,
+    "sampleCount": 4346784,
+    "durationMs": 8000,
+    "fps": 16,
+    "bytes": 228305,
+    "staticCells": 32411,
+    "dynamicCells": 1285,
+    "changedCells": 3368,
+    "loopSeamCells": 0,
+    "cohorts": 482,
+    "tracks": 240,
+    "paths": 241,
+    "geometryCopies": 5820,
+    "selectionScore": 1211345,
+    "candidateBytes": {
+      "frames": 1131249,
+      "cohorts": 169708,
+      "intervals": 166093,
+      "dyadic": 228305,
+      "hybrid": 228305
+    },
+    "candidateMetrics": {
+      "frames": {
+        "bytes": 1131249,
+        "tracks": 1,
+        "paths": 2,
+        "geometryCopies": 41148,
+        "score": 4529092,
+        "peakVisibleTracks": 1
+      },
+      "cohorts": {
+        "bytes": 169708,
+        "tracks": 482,
+        "paths": 483,
+        "geometryCopies": 1285,
+        "score": 2143980
+      },
+      "intervals": {
+        "bytes": 166093,
+        "tracks": 409,
+        "paths": 410,
+        "geometryCopies": 2097,
+        "score": 1841357,
+        "peakVisibleTracks": 74
+      },
+      "dyadic": {
+        "bytes": 228305,
+        "tracks": 240,
+        "paths": 241,
+        "geometryCopies": 5820,
+        "score": 1211345,
+        "peakVisibleTracks": 7
+      },
+      "hybrid": {
+        "bytes": 228305,
+        "tracks": 240,
+        "paths": 241,
+        "geometryCopies": 5820,
+        "score": 1211345,
+        "peakVisibleTracks": 7
+      }
+    },
+    "skippedCandidates": [],
+    "skipReasons": {},
+    "frameError": "zero at sampled grid states",
+    "continuousError": "not certified"
+  },
+  "phasorReport": null
+}
