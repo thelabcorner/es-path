@@ -2,7 +2,7 @@
   "repo": "es-path",
   "title": "ESPATH",
   "subtitle": "Deterministic paths. File URIs.",
-  "description": "A branching network collapses a redundant traversal into a canonical route.",
+  "description": "The redundant draft/parent traversal is cancelled in a lexical path. The resolved linked file and its rendered artwork remain unchanged.",
   "versions": {
     "sieve": "15ce4ab6d9b5021e63f156a1c1683f36158a179f",
     "phasor": "00c45d604b15c9178000f2b9d264e4b5a2deba2d"
@@ -13,84 +13,235 @@
     1200,
     400
   ],
-  "duration": 8000,
+  "duration": 10000,
   "fps": 16,
-  "svgSha256": "2190fdb928399ef726792e6d47b58bbef370c60b1deea1ce985d559c9e887ef1",
-  "stillSha256": "eba926e5ec9aadc47a710e919929cfdd401f74c6b56d35a016b3eb8736d031f1",
+  "svgSha256": "ba3a596889dde7c81df04145e3c02323cfd4b154d34a4bcd02d099dc86136ae3",
+  "stillSha256": "6f61c814f4dd0e982339ee5cbe65e99253adb92bf2a60fc5723431cd1c1a0f54",
   "sieveReport": {
-    "strategy": "dyadic",
+    "strategy": "static",
     "objective": "playback",
-    "width": 216,
-    "height": 156,
-    "columns": 216,
-    "rows": 156,
-    "cells": 33696,
-    "intervals": 128,
-    "sampleCount": 4346784,
-    "durationMs": 8000,
+    "width": 320,
+    "height": 224,
+    "columns": 320,
+    "rows": 224,
+    "cells": 71680,
+    "intervals": 160,
+    "sampleCount": 11540480,
+    "durationMs": 10000,
     "fps": 16,
-    "bytes": 228305,
-    "staticCells": 32411,
-    "dynamicCells": 1285,
-    "changedCells": 3368,
+    "bytes": 59867,
+    "staticCells": 71680,
+    "dynamicCells": 0,
+    "changedCells": 0,
     "loopSeamCells": 0,
-    "cohorts": 482,
-    "tracks": 240,
-    "paths": 241,
-    "geometryCopies": 5820,
-    "selectionScore": 1211345,
-    "candidateBytes": {
-      "frames": 1131249,
-      "cohorts": 169708,
-      "intervals": 166093,
-      "dyadic": 228305,
-      "hybrid": 228305
-    },
-    "candidateMetrics": {
-      "frames": {
-        "bytes": 1131249,
-        "tracks": 1,
-        "paths": 2,
-        "geometryCopies": 41148,
-        "score": 4529092,
-        "peakVisibleTracks": 1
-      },
-      "cohorts": {
-        "bytes": 169708,
-        "tracks": 482,
-        "paths": 483,
-        "geometryCopies": 1285,
-        "score": 2143980
-      },
-      "intervals": {
-        "bytes": 166093,
-        "tracks": 409,
-        "paths": 410,
-        "geometryCopies": 2097,
-        "score": 1841357,
-        "peakVisibleTracks": 74
-      },
-      "dyadic": {
-        "bytes": 228305,
-        "tracks": 240,
-        "paths": 241,
-        "geometryCopies": 5820,
-        "score": 1211345,
-        "peakVisibleTracks": 7
-      },
-      "hybrid": {
-        "bytes": 228305,
-        "tracks": 240,
-        "paths": 241,
-        "geometryCopies": 5820,
-        "score": 1211345,
-        "peakVisibleTracks": 7
-      }
-    },
+    "cohorts": 0,
+    "tracks": 0,
+    "paths": 1,
+    "geometryCopies": 0,
+    "selectionScore": 59867,
+    "candidateBytes": {},
+    "candidateMetrics": {},
     "skippedCandidates": [],
     "skipReasons": {},
     "frameError": "zero at sampled grid states",
     "continuousError": "not certified"
   },
-  "phasorReport": null
+  "phasorReport": {
+    "status": "exact",
+    "guarantee": "structural-under-preconditions-not-browser-certified",
+    "effects": [
+      {
+        "target": "story-motion-1",
+        "property": "cx",
+        "lowering": "native-smil-scalar",
+        "rule": "structural-equivalence-candidate",
+        "browserVerification": "not-run"
+      },
+      {
+        "target": "story-motion-1",
+        "property": "cy",
+        "lowering": "native-smil-scalar",
+        "rule": "structural-equivalence-candidate",
+        "browserVerification": "not-run"
+      },
+      {
+        "target": "story-motion-1",
+        "property": "opacity",
+        "lowering": "native-smil-scalar",
+        "rule": "structural-equivalence-candidate",
+        "browserVerification": "not-run"
+      },
+      {
+        "target": "story-motion-2",
+        "property": "cx",
+        "lowering": "native-smil-scalar",
+        "rule": "structural-equivalence-candidate",
+        "browserVerification": "not-run"
+      },
+      {
+        "target": "story-motion-2",
+        "property": "cy",
+        "lowering": "native-smil-scalar",
+        "rule": "structural-equivalence-candidate",
+        "browserVerification": "not-run"
+      },
+      {
+        "target": "story-motion-2",
+        "property": "opacity",
+        "lowering": "native-smil-scalar",
+        "rule": "structural-equivalence-candidate",
+        "browserVerification": "not-run"
+      },
+      {
+        "target": "story-motion-3",
+        "property": "cx",
+        "lowering": "native-smil-scalar",
+        "rule": "structural-equivalence-candidate",
+        "browserVerification": "not-run"
+      },
+      {
+        "target": "story-motion-3",
+        "property": "cy",
+        "lowering": "native-smil-scalar",
+        "rule": "structural-equivalence-candidate",
+        "browserVerification": "not-run"
+      },
+      {
+        "target": "story-motion-3",
+        "property": "opacity",
+        "lowering": "native-smil-scalar",
+        "rule": "structural-equivalence-candidate",
+        "browserVerification": "not-run"
+      },
+      {
+        "target": "story-motion-4",
+        "property": "cx",
+        "lowering": "native-smil-scalar",
+        "rule": "structural-equivalence-candidate",
+        "browserVerification": "not-run"
+      },
+      {
+        "target": "story-motion-4",
+        "property": "cy",
+        "lowering": "native-smil-scalar",
+        "rule": "structural-equivalence-candidate",
+        "browserVerification": "not-run"
+      },
+      {
+        "target": "story-motion-4",
+        "property": "opacity",
+        "lowering": "native-smil-scalar",
+        "rule": "structural-equivalence-candidate",
+        "browserVerification": "not-run"
+      },
+      {
+        "target": "story-motion-5",
+        "property": "width",
+        "lowering": "native-smil-scalar",
+        "rule": "structural-equivalence-candidate",
+        "browserVerification": "not-run"
+      },
+      {
+        "target": "story-motion-6",
+        "property": "opacity",
+        "lowering": "native-smil-scalar",
+        "rule": "structural-equivalence-candidate",
+        "browserVerification": "not-run"
+      }
+    ],
+    "bytes": 4777
+  },
+  "design": {
+    "revision": 4,
+    "language": "NCM Illustrator-inspired semantic workflow",
+    "conceptualNotProtocolTrace": true,
+    "semanticDescription": "The redundant draft/parent traversal is cancelled in a lexical path. The resolved linked file and its rendered artwork remain unchanged.",
+    "artboard": [
+      320,
+      224
+    ],
+    "visibleText": "title and subtitle only",
+    "timeline": {
+      "in": [
+        0.07,
+        0.2
+      ],
+      "out": [
+        0.31,
+        0.45
+      ],
+      "event": [
+        0.21,
+        0.34
+      ],
+      "result": [
+        0.35,
+        0.82
+      ],
+      "traces": [
+        {
+          "points": [
+            [
+              30,
+              111
+            ],
+            [
+              89,
+              111
+            ],
+            [
+              89,
+              53
+            ],
+            [
+              151,
+              53
+            ],
+            [
+              151,
+              111
+            ],
+            [
+              202,
+              111
+            ]
+          ],
+          "start": 0.025,
+          "end": 0.27
+        },
+        {
+          "points": [
+            [
+              30,
+              111
+            ],
+            [
+              89,
+              111
+            ],
+            [
+              151,
+              111
+            ],
+            [
+              202,
+              111
+            ],
+            [
+              229,
+              111
+            ]
+          ],
+          "start": 0.32,
+          "end": 0.65
+        }
+      ]
+    },
+    "proof": {
+      "pathBefore": "/assets/draft/../final/mark.ai",
+      "pathAfter": "/assets/final/mark.ai"
+    },
+    "stillPhase": 0.3875,
+    "cellPitch": 1
+  }
 }

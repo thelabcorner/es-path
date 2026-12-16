@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="assets/readme-hero/hero-still.svg">
-  <img src="assets/readme-hero/hero.svg" alt="ESPATH. Deterministic paths. File URIs. A branching network collapses a redundant traversal into a canonical route." width="100%">
+  <img src="assets/readme-hero/hero.svg" alt="ESPATH. Deterministic paths. File URIs. The redundant draft/parent traversal is cancelled in a lexical path. The resolved linked file and its rendered artwork remain unchanged." width="100%">
 </picture>
 
 Deterministic path and file-URI transformations for Adobe ExtendScript (ES3)
